@@ -1,0 +1,18 @@
+{
+  "login": {
+    "loggedInIndicator": "",
+    "loginIndicator": ""
+  },
+  "publish": {
+    "imageTab": "",
+    "videoTab": "",
+    "fileInput": "",
+    "titleInput": "",
+    "bodyInput": "",
+    "topicInput": "",
+    "topicSuggestion": "",
+    "publishButton": "",
+    "successIndicator": "",
+    "failureIndicator": ""
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "xhs-publish-service",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "publish": "node src/cli.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.10.0",
+    "playwright": "^1.53.0"
+  }
+}

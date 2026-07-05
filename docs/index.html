@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>小红书发布助手</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --red: #ff2442;
+        --ink: #1f2328;
+        --muted: #667085;
+        --line: #e6e8ef;
+        --soft: #f7f8fb;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+        color: var(--ink);
+        background: #fff;
+        line-height: 1.65;
+      }
+
+      header {
+        border-bottom: 1px solid var(--line);
+        background: #fff;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+      }
+
+      nav {
+        max-width: 1040px;
+        margin: 0 auto;
+        height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 24px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+      }
+
+      .mark {
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        background: var(--red);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-size: 14px;
+        font-weight: 800;
+      }
+
+      main {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 56px 24px 80px;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+        gap: 36px;
+        align-items: center;
+      }
+
+      h1 {
+        font-size: clamp(34px, 5vw, 56px);
+        line-height: 1.1;
+        margin: 0 0 18px;
+        letter-spacing: 0;
+      }
+
+      h2 {
+        font-size: 24px;
+        margin: 56px 0 18px;
+      }
+
+      p {
+        margin: 0 0 16px;
+      }
+
+      .lead {
+        color: var(--muted);
+        font-size: 18px;
+        max-width: 660px;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 28px;
+      }
+
+      a.button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 42px;
+        padding: 0 18px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 650;
+      }
+
+      .primary {
+        background: var(--red);
+        color: #fff;
+      }
+
+      .secondary {
+        color: var(--ink);
+        border: 1px solid var(--line);
+      }
+
+      .panel {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 22px;
+        background: var(--soft);
+      }
+
+      .panel strong {
+        display: block;
+        margin-bottom: 8px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .card {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 18px;
+        background: #fff;
+      }
+
+      .card h3 {
+        margin: 0 0 8px;
+        font-size: 17px;
+      }
+
+      .card p {
+        color: var(--muted);
+        font-size: 14px;
+        margin: 0;
+      }
+
+      code,
+      pre {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+
+      pre {
+        overflow-x: auto;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #111827;
+        color: #f9fafb;
+        padding: 16px;
+      }
+
+      .notice {
+        border-left: 4px solid var(--red);
+        padding: 12px 14px;
+        background: #fff4f6;
+        border-radius: 6px;
+      }
+
+      footer {
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        padding: 24px;
+        text-align: center;
+      }
+
+      @media (max-width: 800px) {
+        .hero,
+        .grid {
+          grid-template-columns: 1fr;
+        }
+
+        main {
+          padding-top: 36px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="brand">
+          <span class="mark">红</span>
+          <span>小红书发布助手</span>
+        </div>
+        <a class="button secondary" href="https://github.com/997212995-code/xhs-publish-assistant">查看源码</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <h1>本地运行的小红书图文发布助手</h1>
+          <p class="lead">
+            使用 Playwright 打开可见浏览器，辅助上传图片、填写标题正文、人工检查后再发布。它不会绕过验证码、不会破解登录，也不会隐藏浏览器操作。
+          </p>
+          <div class="actions">
+            <a class="button primary" href="https://github.com/997212995-code/xhs-publish-assistant">下载项目</a>
+            <a class="button secondary" href="#quickstart">查看使用步骤</a>
+          </div>
+        </div>
+        <div class="panel">
+          <strong>为什么不能直接在网页里发布？</strong>
+          <p>
+            GitHub Pages 是静态网页，不能读取访问者电脑里的图片和数据库，也不能替访问者打开本地 Chromium。真正发布需要在自己的电脑本地运行脚本。
+          </p>
+        </div>
+      </section>
+
+      <h2>功能</h2>
+      <section class="grid">
+        <div class="card">
+          <h3>可见浏览器</h3>
+          <p>Chromium 以有界面模式运行，扫码、验证码和检查内容都由你自己完成。</p>
+        </div>
+        <div class="card">
+          <h3>图文发布</h3>
+          <p>读取本地笔记数据，上传图片，填写标题、正文和话题标签。</p>
+        </div>
+        <div class="card">
+          <h3>调试截图</h3>
+          <p>页面元素变化时保存截图和日志，方便调整选择器。</p>
+        </div>
+      </section>
+
+      <h2 id="quickstart">快速开始</h2>
+      <p>克隆项目后，在项目目录里运行：</p>
+      <pre><code>npm install
+npx playwright install chromium
+cp .env.example .env
+cp selectors.example.json selectors.local.json</code></pre>
+
+      <p>打开小红书创作平台并登录：</p>
+      <pre><code>./scripts/open-xhs.sh</code></pre>
+
+      <p>创建一条图片笔记：</p>
+      <pre><code>./scripts/create-image-note.sh "/图片路径/example.jpeg" "标题" "正文" "青城山" "旅行随拍"</code></pre>
+
+      <p>发布指定 note_id：</p>
+      <pre><code>./scripts/publish-note.sh 1</code></pre>
+
+      <div class="notice">
+        发布前脚本会暂停，请人工检查内容。确认无误后在终端输入 <code>yes</code> 才会点击发布。
+      </div>
+    </main>
+
+    <footer>
+      本工具仅用于辅助人工发布，请遵守小红书平台规则。
+    </footer>
+  </body>
+</html>

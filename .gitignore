@@ -1,0 +1,9 @@
+node_modules/
+work/nodejs/
+work/ms-playwright/
+work/xhs-browser-profile/
+work/xhs-publish-debug/
+.env
+data/*.sqlite
+data/*.sqlite-*
+selectors.local.json
